@@ -30,8 +30,8 @@ const Hero = () => {
               <span className="gradient-text">Nitin Sharma</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8">
-              Senior Software Developer at{' '}
-              <span className="font-semibold text-gray-800 dark:text-gray-200">Spheron</span>
+              Senior Software Engineer at{' '}
+              <span className="font-semibold text-gray-800 dark:text-gray-200">Couchbase</span>
             </p>
           </motion.div>
 

@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Nitin Sharma - Senior Software Developer',
-  description: 'Senior Software Developer specializing in Web3, React, Next.js, and full-stack development. Currently working at Spheron with expertise in blockchain and modern web technologies.',
-  keywords: ['Web3', 'React', 'Next.js', 'TypeScript', 'Blockchain', 'Full-stack Developer', 'Spheron'],
+  description: 'Senior Software Developer specializing in Web3, React, Next.js, and full-stack development. Currently a Senior Software Engineer at Couchbase, previously at Spheron, with expertise in blockchain and modern web technologies.',
+  keywords: ['Web3', 'React', 'Next.js', 'TypeScript', 'Blockchain', 'Full-stack Developer', 'Couchbase', 'Spheron'],
   authors: [{ name: 'Nitin Sharma' }],
   creator: 'Nitin Sharma',
   icons: {

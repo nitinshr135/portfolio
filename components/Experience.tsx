@@ -6,13 +6,50 @@ import { Calendar, MapPin, ExternalLink } from "lucide-react";
 const Experience = () => {
   const experiences = [
     {
+      title: "Senior Software Engineer",
+      company: "Couchbase",
+      location: "Bengaluru, India (Hybrid)",
+      period: "Nov 2025 – Present",
+      description:
+        "Building the Couchbase Capella cloud console and the UI Platform design system",
+      link: "https://www.couchbase.com/products/capella/",
+      achievements: [
+        "Shipped 100+ merged PRs (~23k lines) across the Couchbase Capella monorepo and UI Platform design system, closing 137 Jira tickets including 27 critical bugs",
+        "Built the end-to-end OpenTelemetry metrics & logs export UI (Datadog, Dynatrace, OTLP): a multi-step integration wizard, redaction and audit options, connection testing with clear failure states, live status polling and an edit flow. Also wrote the feature specs, typed API contracts, TanStack Query hooks and MSW mocks",
+        "Hardened the production UI against supply-chain and injection attacks through continuous dependency screening and upgrades, removal of unused packages and an automated monthly vulnerability audit. Fixed XSS, SQL injection and exposed-secret issues flagged by security scans",
+        "Delivered the Billing Manager Role (RBAC) epic of 12 stories, adding new organization roles, permission hooks, route guards and role-based navigation behind a feature flag. Along the way, caught and fixed a security gap where role downgrades did not revoke project access",
+        "Integrated AWS Bedrock (Claude Sonnet) into Capella iQ, the in-product AI assistant: model-provider switching tied to chat history, org-level provider settings, and iQ chat embedded in the analytics workbench",
+        "Led the Svelte-to-React migration of critical pages via Webpack Module Federation, each with hooks, unit tests, feature flags and Cypress E2E suites. Also re-architected the React hooks layer across ~2,000 files with zero regressions",
+        "Owned and built 10+ foundational design-system components from Figma with a11y alignment, custom ESLint rules and unified Storybook patterns",
+      ],
+      techStack: [
+        "React 18",
+        "TypeScript",
+        "Redux Toolkit",
+        "React Router 7",
+        "TanStack Query",
+        "TanStack Table",
+        "Webpack Module Federation",
+        "Tailwind",
+        "react-hook-form",
+        "Chart.js",
+        "Svelte",
+        "Jest",
+        "Cypress",
+        "Storybook",
+        "MSW",
+        "OpenTelemetry",
+        "AWS Bedrock",
+      ],
+    },
+    {
       title: "Senior Software Developer - UI",
       company: "Spheron",
       location: "Dubai, UAE (Remote)",
-      period: "Aug 2021 – Present",
+      period: "Aug 2021 – Oct 2025",
       description:
         "Leading frontend development for a Web3 platform with 50K+ active users",
-      link: "https://linktr.ee/spheronfdn",
+      link: "https://www.spheron.network",
       achievements: [
         "Architected and scaled Spheron's core frontend platform, supporting 50K+ active users with high performance and modularity",
         "Improved UI performance by 40% through optimized rendering, efficient DOM manipulation, and advanced TypeScript patterns",
@@ -85,8 +122,9 @@ const Experience = () => {
             Work <span className="gradient-text">Experience</span>
           </h2>
           <p className="text-lg text-dark-600 dark:text-dark-300 max-w-3xl mx-auto">
-            My professional journey spanning 5+ years in software development,
-            from freelance work to leading Web3 platform development.
+            My professional journey spanning 6+ years in software development,
+            from leading Web3 platform development to building cloud database
+            experiences at Couchbase.
           </p>
         </motion.div>
 
@@ -201,8 +239,8 @@ const Experience = () => {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8"
         >
           {[
-            { label: "Years of Experience", value: "5+" },
-            { label: "Companies Worked", value: "2" },
+            { label: "Years of Experience", value: "6+" },
+            { label: "Companies Worked", value: "3" },
             { label: "Projects Delivered", value: "70+" },
             { label: "Technologies Used", value: "25+" },
           ].map((stat, index) => (

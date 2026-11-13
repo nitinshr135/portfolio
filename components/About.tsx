@@ -41,9 +41,9 @@ const About = () => {
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
             A passionate Senior Software Developer with expertise in Web3,
-            NextJs,React, Typescript and full-stack development. Currently
-            leading frontend development at Spheron, building scalable
-            applications that serve thousands of users.
+            NextJs, React, Typescript and full-stack development. Currently a
+            Senior Software Engineer at Couchbase, building the Capella cloud
+            console, after four years leading frontend development at Spheron.
           </p>
         </motion.div>
 
@@ -97,13 +97,14 @@ const About = () => {
                 </h4>
                 <p className="text-gray-600 dark:text-gray-400 mb-3">
                   <span className="font-medium text-gray-800 dark:text-gray-200">
-                    Senior Software Developer
+                    Senior Software Engineer
                   </span>{" "}
-                  at Spheron
+                  at Couchbase
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Leading frontend development for a Web3 platform serving 50K+
-                  active users with 1.1K+ monthly transactions.
+                  Building the Couchbase Capella cloud console and UI Platform
+                  design system, from OpenTelemetry integrations to the Capella
+                  iQ AI assistant.
                 </p>
               </div>
             </div>
