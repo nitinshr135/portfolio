@@ -52,7 +52,18 @@ body { font-size: 1.0625rem; line-height: 1.5; }
 /* ---------- The sheet: nav and hero on one page of paper, the field from column 8 to the bleed ---------- */
 /* The hero's field is the red one, for Couchbase; the contact section takes the ultramarine */
 .sheet { --color-field: var(--color-mark); --color-field-ink: var(--color-mark-ink); position: relative; isolation: isolate; --content: calc(min(100%, var(--container)) - 2 * var(--gutter)); display: grid; grid-template-rows: auto 1fr; min-height: 100svh; }
-.sheet::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; left: calc(max(0px, (100% - var(--container)) / 2) + var(--gutter) + 7 * (var(--content) + var(--gap-columns)) / 12 - var(--gap-columns)); background: var(--color-field); }
+.sheet::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; left: calc(max(0px, (100% - var(--container)) / 2) + var(--gutter) + 7 * (var(--content) + var(--gap-columns)) / 12 - var(--gap-columns)); background: var(--color-field); transform: translateX(var(--slide)); }
+
+/* The hero prints once on load. One value, --slide, carries the red field in from the right edge; the ink name
+   stops and the white overprint starts at the field's moving edge, and everything printed on the field rides in
+   with it. Transform and clip only; with reduced motion the page simply shows the end state. */
+@property --slide { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@keyframes sheet-print { from { --slide: 100dvw; } to { --slide: 0px; } }
+.sheet { animation: sheet-print 760ms var(--ease-out) 120ms both; }
+.hero__figure { transform: translateX(var(--slide)); }
+@media (min-width: 68.01rem) { .nav__panel { transform: translateX(var(--slide)); } }
+@media (min-width: 60.01rem) and (max-width: 68rem) { .nav__menu { transform: translateX(var(--slide)); } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
 
 .nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; min-height: 80px; position: relative; z-index: var(--z-dropdown); }
 .wordmark { grid-column: 1 / span 4; justify-self: start; display: inline-grid; grid-template-columns: auto auto; column-gap: var(--space-sm); align-items: center; font: var(--display-weight) var(--text-md)/0.92 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); text-decoration: none; }
@@ -71,8 +82,8 @@ body { font-size: 1.0625rem; line-height: 1.5; }
 .hero__name { max-width: none; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; font-size: min(10rem, calc((min(100vw, var(--container)) - 2 * var(--gutter)) / 8.6)); line-height: 0.9; letter-spacing: -0.045em; white-space: nowrap; }
 /* The ink copy stops at the field line and the field-ink copy starts there, as an overprint would */
 .hero__head { --field-line: calc(7 * (100% + var(--gap-columns)) / 12 - var(--gap-columns)); }
-.hero__head > h1 { clip-path: inset(-0.2em calc(100% - var(--field-line)) -0.2em -0.1em); }
-.hero__overprint { position: absolute; inset: 0; margin: 0; color: var(--color-field-ink); clip-path: inset(-0.2em -0.1em -0.2em var(--field-line)); pointer-events: none; user-select: none; }
+.hero__head > h1 { clip-path: inset(-0.2em calc(100% - var(--field-line) - var(--slide)) -0.2em -0.1em); }
+.hero__overprint { position: absolute; inset: 0; margin: 0; color: var(--color-field-ink); clip-path: inset(-0.2em -0.1em -0.2em calc(var(--field-line) + var(--slide))); pointer-events: none; user-select: none; }
 .hero__text { grid-column: 1 / span 6; display: grid; gap: var(--space-lg); justify-items: start; }
 .hero__text .lead { color: var(--color-ink-2); max-width: 40ch; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
@@ -97,7 +108,7 @@ body { font-size: 1.0625rem; line-height: 1.5; }
   .sheet::before { display: none; }
   .hero { padding-top: var(--space-2xl); padding-bottom: var(--space-xl); row-gap: var(--space-lg); }
   .hero__name { font-size: clamp(3.5rem, 16vw, 6rem); white-space: normal; }
-  .hero__head::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--space-lg)); bottom: calc(-1 * var(--space-md)); right: calc(-1 * var(--gutter)); left: calc(7 * (100% + var(--gap-columns)) / 12 - var(--gap-columns)); background: var(--color-field); }
+  .hero__head::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * var(--space-lg)); bottom: calc(-1 * var(--space-md)); right: calc(-1 * var(--gutter)); left: calc(7 * (100% + var(--gap-columns)) / 12 - var(--gap-columns)); background: var(--color-field); transform: translateX(var(--slide)); }
   .hero__text { grid-column: 1 / -1; }
   .hero__figure { grid-column: 1 / -1; margin: var(--space-lg) calc(-1 * var(--gutter)) 0 0; padding: var(--space-lg) var(--gutter) var(--space-lg) var(--space-lg); background: var(--color-field); color: var(--color-field-ink); --color-focus: var(--color-field-ink); }
   .hero__figure b { font-size: clamp(2rem, 9vw, 2.75rem); }
