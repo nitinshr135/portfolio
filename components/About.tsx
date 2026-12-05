@@ -1,162 +1,118 @@
-"use client";
+import { CouchbaseMark, SpheronMark } from './CompanyMarks'
 
-import { motion } from "framer-motion";
-import { Award, Code, Users, Zap } from "lucide-react";
+// Recent results first: two from Couchbase, then the design systems built at Couchbase and Spheron
+const achievements = [
+  {
+    figure: '40%+',
+    line: 'faster from feature spec to PR with Claude Code agentic workflows adopted by the UI team, with 60% of unit test generation automated',
+    companies: ['couchbase'],
+    when: '2025 to present',
+  },
+  {
+    figure: 'Days to minutes',
+    line: 'to set up OpenTelemetry exports (Datadog, Dynatrace, OTLP), now used by 5+ major customer orgs in place of a support-assisted setup',
+    companies: ['couchbase'],
+    when: '2025 to present',
+  },
+  {
+    figure: 'Two design systems',
+    line: 'built for both Couchbase Capella and Spheron Network: 12+ accessible components from Figma with unified Storybook patterns, adopted across every Capella page, and the reusable UI library behind Spheron’s internal and public-facing apps',
+    companies: ['couchbase', 'spheron'],
+    when: '2021 to present',
+  },
+]
+
+const companies = {
+  couchbase: { name: 'Couchbase', Mark: CouchbaseMark },
+  spheron: { name: 'Spheron Network', Mark: SpheronMark },
+} as const
+
+const education = [
+  {
+    qualification: 'B.Tech in Computer Science and Engineering',
+    school: 'Jalpaiguri Government Engineering College',
+    score: 'CGPA 8.31/10',
+    year: '2016 to 2020',
+  },
+  {
+    qualification: '12th Standard',
+    school: 'Central Board of Secondary Education',
+    score: '83.4%',
+    year: '2015',
+  },
+  {
+    qualification: '10th Standard',
+    school: 'Central Board of Secondary Education',
+    score: '10 CGPA',
+    year: '2013',
+  },
+]
 
 const About = () => {
-  const achievements = [
-    {
-      icon: Award,
-      title: "Smart India Hackathon Winner",
-      description:
-        "Presented winning project to Hon'ble Prime Minister Shri Narendra Modi",
-      year: "2019",
-    },
-    {
-      icon: Code,
-      title: "50+ Technical Articles",
-      description: "Published on GeeksforGeeks covering Java and JavaScript",
-      year: "2020-2023",
-    },
-    {
-      icon: Zap,
-      title: "40% Performance Improvement",
-      description: "Enhanced UI performance through optimized rendering",
-      year: "2021-Present",
-    },
-  ];
-
   return (
-    <section id="about" className="section-padding bg-gray-50 dark:bg-black">
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            About <span className="gradient-text">Me</span>
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            A passionate Senior Software Developer with expertise in Web3,
-            NextJs, React, Typescript and full-stack development. Currently a
-            Senior Software Engineer at Couchbase, building the Capella cloud
-            console, after four years leading frontend development at Spheron.
-          </p>
-        </motion.div>
+    <section id="about" className="section section--l" aria-labelledby="about-title">
+      <div className="container cols">
+        <h2 id="about-title" className="col-head">
+          About me
+        </h2>
+        <p className="col-body statement">
+          I build the consoles and design systems people run their infrastructure on, and lately the AI workflows
+          that help my team ship them faster. Right now I’m at <span className="brand-couchbase">Couchbase</span>,
+          working on Capella. Before that, I spent four years as the founding engineer at{' '}
+          <span className="brand-spheron">Spheron Network</span>.
+        </p>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-200">
-              Background & Education
-            </h3>
-            <div className="space-y-6">
-              <div className="card p-6">
-                <h4 className="font-semibold text-lg mb-2 text-gray-800 dark:text-gray-200">
-                  Education
-                </h4>
-                <div className="space-y-3">
-                  <div>
-                    <p className="font-medium text-gray-700 dark:text-gray-300">
-                      B.Tech in Computer Science and Engineering
-                    </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Jalpaiguri Government Engineering College • GPA: 8.31 •
-                      2016-2020
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-700 dark:text-gray-300">
-                      12th Standard
-                    </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Central Board of Secondary Education • 83.4% • 2015
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-medium text-gray-700 dark:text-gray-300">
-                      10th Standard
-                    </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Central Board of Secondary Education • 10 CGPA • 2013
-                    </p>
-                  </div>
-                </div>
-              </div>
+        <h3 className="col-head">Key achievements</h3>
+        <ul className="col-body achievements">
+          {achievements.map((achievement) => (
+            <li key={achievement.figure}>
+              <p className="achievement__figure">{achievement.figure}</p>
+              <p>{achievement.line}</p>
+              <p className="label">
+                {achievement.companies.map((key, index) => {
+                  const { name, Mark } = companies[key as keyof typeof companies]
+                  return (
+                    <span key={key}>
+                      {index > 0 && ' and '}
+                      <span className={`brand-name brand-${key}`}>
+                        <Mark className="brand-mark" />
+                        {name}
+                      </span>
+                    </span>
+                  )
+                })}
+                , <span className="nowrap">{achievement.when}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
 
-              <div className="card p-6">
-                <h4 className="font-semibold text-lg mb-2 text-gray-800 dark:text-gray-200">
-                  Current Role
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400 mb-3">
-                  <span className="font-medium text-gray-800 dark:text-gray-200">
-                    Senior Software Engineer
-                  </span>{" "}
-                  at Couchbase
-                </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Building the Couchbase Capella cloud console and UI Platform
-                  design system, from OpenTelemetry integrations to the Capella
-                  iQ AI assistant.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-200">
-              Key Achievements
-            </h3>
-            <div className="grid gap-6">
-              {achievements.map((achievement, index) => (
-                <motion.div
-                  key={achievement.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="p-6 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border border-gray-700 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 relative overflow-hidden"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
-                        <achievement.icon className="w-6 h-6 text-white" />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold text-white">
-                          {achievement.title}
-                        </h4>
-                        <span className="text-xs bg-gradient-to-r from-gray-800 to-gray-700 text-gray-200 px-2 py-1 rounded-full border border-gray-600">
-                          {achievement.year}
-                        </span>
-                      </div>
-                      <p className="text-sm text-gray-300">
-                        {achievement.description}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
+        <h3 className="col-head">Background &amp; education</h3>
+        <div className="col-body">
+          <table className="table">
+            <thead>
+              <tr>
+                <th scope="col">Education</th>
+                <th scope="col">School</th>
+                <th scope="col">Score</th>
+                <th scope="col">Year</th>
+              </tr>
+            </thead>
+            <tbody>
+              {education.map((row) => (
+                <tr key={row.qualification}>
+                  <td>{row.qualification}</td>
+                  <td>{row.school}</td>
+                  <td className="num">{row.score}</td>
+                  <td className="num">{row.year}</td>
+                </tr>
               ))}
-            </div>
-          </motion.div>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default About;
+export default About

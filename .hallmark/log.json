@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "letter",
+  "theme": "grid",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "ledge",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "overprint",
+  "fingerprint": "letter|ledge|edge-aligned|mast|none|grid",
+  "sections": [
+   "hero-overprint",
+   "statement+grid+table",
+   "index-rows",
+   "switcher-specimen",
+   "grid+table",
+   "statement-quote",
+   "form-on-red-field",
+   "footer-mast"
+  ],
+  "signature": "the name overprinting from paper onto the ultramarine field",
+  "waived": [
+   "44a"
+  ],
+  "prompt": "personal site of a senior frontend engineer; job: hire",
+  "date": "2026-12-05"
+ }
+]

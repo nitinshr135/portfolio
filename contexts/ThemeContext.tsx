@@ -11,6 +11,10 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+// Where the visitor's choice is kept. The old site wrote 'theme' = 'dark' on every first visit,
+// so that key is ignored and light stays the default.
+const STORAGE_KEY = 'color-mode'
+
 export const useTheme = () => {
   const context = useContext(ThemeContext)
   if (context === undefined) {
@@ -19,42 +23,25 @@ export const useTheme = () => {
   return context
 }
 
+// Light is the default. The inline script in layout.tsx has already applied a saved dark choice before paint.
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>('dark')
-  const [mounted, setMounted] = useState(false)
+  const [theme, setTheme] = useState<Theme>('light')
 
   useEffect(() => {
-    setMounted(true)
-    // Check for saved theme preference or default to dark mode
-    const savedTheme = localStorage.getItem('theme') as Theme
-    if (savedTheme && (savedTheme === 'light' || savedTheme === 'dark')) {
-      setTheme(savedTheme)
-    } else {
-      setTheme('dark') // Default to dark mode
-    }
+    if (document.documentElement.dataset.mode === 'dark') setTheme('dark')
   }, [])
 
-  useEffect(() => {
-    if (mounted) {
-      // Update document class and save to localStorage
-      document.documentElement.classList.toggle('dark', theme === 'dark')
-      localStorage.setItem('theme', theme)
-      console.log('Theme changed to:', theme) // Debug log
-    }
-  }, [theme, mounted])
-
   const toggleTheme = () => {
-    console.log('Toggle theme called, current theme:', theme) // Debug log
-    setTheme(prev => {
-      const newTheme = prev === 'light' ? 'dark' : 'light'
-      console.log('New theme will be:', newTheme) // Debug log
-      return newTheme
-    })
-  }
-
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return <div style={{ visibility: 'hidden' }}>{children}</div>
+    const next: Theme = theme === 'light' ? 'dark' : 'light'
+    const root = document.documentElement
+    if (next === 'dark') root.dataset.mode = 'dark'
+    else delete root.dataset.mode
+    try {
+      localStorage.setItem(STORAGE_KEY, next)
+    } catch {
+      // Storage can be blocked; the choice then lasts for this visit only.
+    }
+    setTheme(next)
   }
 
   return (
@@ -62,4 +49,4 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
       {children}
     </ThemeContext.Provider>
   )
-} 
+}

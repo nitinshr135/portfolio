@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gray-50 dark:bg-black text-gray-900 dark:text-gray-100;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-gray-800 to-gray-600 dark:from-gray-200 dark:to-gray-400 bg-clip-text text-transparent;
+  }
+  
+  .card {
+    @apply bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 hover:shadow-xl transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply bg-gray-800 dark:bg-gray-200 hover:bg-gray-700 dark:hover:bg-gray-300 text-white dark:text-gray-900 px-6 py-3 rounded-lg font-medium transition-all duration-200 transform hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border-2 border-gray-800 dark:border-gray-200 text-gray-800 dark:text-gray-200 hover:bg-gray-800 dark:hover:bg-gray-200 hover:text-white dark:hover:text-gray-900 px-6 py-3 rounded-lg font-medium transition-all duration-200;
+  }
+  
+  .section-padding {
+    @apply py-16 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+
+
+  /* Monochromatic color scheme */
+  .mono-bg-light {
+    @apply bg-gray-50 dark:bg-black;
+  }
+
+  .mono-bg-white {
+    @apply bg-white dark:bg-gray-900;
+  }
+
+  .mono-text-primary {
+    @apply text-gray-900 dark:text-gray-100;
+  }
+
+  .mono-text-secondary {
+    @apply text-gray-600 dark:text-gray-300;
+  }
+
+  .mono-text-muted {
+    @apply text-gray-500 dark:text-gray-400;
+  }
+
+  .mono-border {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+
+  .mono-accent {
+    @apply bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-900;
+  }
+
+  .mono-accent-hover {
+    @apply hover:bg-gray-700 dark:hover:bg-gray-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+ 

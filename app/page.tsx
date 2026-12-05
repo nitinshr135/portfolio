@@ -1,4 +1,3 @@
-import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Experience from '../components/Experience'
@@ -10,16 +9,17 @@ import Footer from '../components/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Navbar />
+    <>
       <Hero />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Recommendations />
-      <Contact />
+      <main>
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Recommendations />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   )
-} 
+}
