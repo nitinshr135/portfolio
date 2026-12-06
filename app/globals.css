@@ -183,6 +183,17 @@ h4 { margin: 0 0 var(--space-sm); font: 500 var(--text-sm)/1.35 var(--font-body)
 .expertise__list { columns: 3; column-gap: var(--gap-columns); margin: var(--space-lg) 0 0; padding: 0; list-style: none; }
 .expertise__list li { break-inside: avoid; padding-block: var(--space-2xs); }
 @media (prefers-reduced-motion: reduce) { .specimen__tab { transition: none; } }
+/* Skills pin while you scroll through them: the track is one screen plus a step per further area, and the
+   panel stays put at the top of the screen while the scroll position picks the area. Where the screen is
+   small, the areas are plain tabs. */
+@media (min-width: 60rem) and (min-height: 640px) {
+  .skills.section--l { padding-top: 0; }
+  .skills__track { height: calc(100svh + (var(--steps) - 1) * 45svh); }
+  .skills__pin { position: sticky; top: 0; min-height: 100svh; padding-block: clamp(var(--space-2xl), 12svh, var(--space-4xl)) var(--space-2xl); }
+}
+/* A newly shown area settles in */
+.specimen__panel:not([hidden]) { animation: panel-in var(--dur-short) var(--ease-out); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---------- Projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
